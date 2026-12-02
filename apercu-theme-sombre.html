@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182720">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Jom Balik">
+  <meta name="description" content="Révise le malais de Malaisie avec des QCM, des exercices écrits et des cartes mémoire.">
+  <title>Jom Balik — Aperçu du thème sombre</title>
+  <style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f6f2;
+  color: #19372f;
+  font: 16px system-ui,sans-serif;
+}
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: 22px 16px 40px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+h1 {
+  font-size: 26px;
+  margin: 0;
+}
+h2 {
+  font-size: 20px;
+}
+small,.muted {
+  color: #60736b;
+}
+button,select,input {
+  font: inherit;
+}
+button,select {
+  cursor: pointer;
+}
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 13px;
+  background: #e2ebe5;
+  color: #19372f;
+  font-weight: 650;
+}
+button.primary {
+  background: #146b54;
+  color: white;
+}
+button:disabled {
+  opacity: .45;
+}
+nav {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 7px;
+  margin: 22px 0 12px;
+}
+nav button {
+  padding: 12px 5px;
+  font-size: 14px;
+}
+nav button.active {
+  background: #103d36;
+  color: white;
+}
+.panel {
+  background: white;
+  border: 1px solid #dce5de;
+  border-radius: 20px;
+  padding: 20px;
+  margin-top: 14px;
+  box-shadow: 0 4px 16px #203b2910;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  text-align: center;
+  gap: 8px;
+}
+.stats strong {
+  display: block;
+  font-size: 24px;
+}
+.stats small {
+  font-size: 12px;
+}
+.settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+select,input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #c5d6ca;
+  border-radius: 12px;
+  background: white;
+  color: #19372f;
+}
+label {
+  font-size: 12px;
+  color: #60736b;
+  display: block;
+  margin-bottom: 4px;
+}
+.bar {
+  height: 7px;
+  background: #e3eae4;
+  border-radius: 9px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+.bar div {
+  height: 100%;
+  background: #29946d;
+  transition: width .2s;
+}
+.question {
+  font-size: 27px;
+  line-height: 1.25;
+  font-weight: 720;
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+}
+.choices {
+  display: grid;
+  gap: 9px;
+}
+.choices button {
+  text-align: left;
+  background: #f3f6f3;
+  border: 1px solid #dce5de;
+  min-height: 49px;
+}
+.choices button.good {
+  background: #d4f1df;
+  border-color: #399a67;
+}
+.choices button.bad {
+  background: #fbe2df;
+  border-color: #c65d52;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.actions>* {
+  flex: 1;
+}
+.feedback {
+  padding: 13px;
+  border-radius: 12px;
+  background: #edf4ed;
+  margin-top: 13px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+.feedback.bad {
+  background: #fff0e9;
+}
+.hidden {
+  display: none!important;
+}
+.tiny {
+  font-size: 12px;
+}
+details summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+td {
+  padding: 9px 3px;
+  border-bottom: 1px solid #e5ebe5;
+  font-size: 14px;
+}
+td:last-child {
+  text-align: right;
+  color: #63776b;
+}
+.footer {
+  text-align: center;
+  margin-top: 20px;
+}
+#next {
+  width: 100%;
+  margin-top: 12px;
+}
+button:focus-visible,input:focus-visible {
+  outline: 3px solid #e2ab54;
+  outline-offset: 2px;
+}
+
+main {
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+  padding-top: calc(22px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+}
+
+button {
+  min-height: 44px;
+}
+
+.settings > div {
+  min-width: 0;
+}
+
+#start, #reveal {
+  width: 100%;
+}
+
+#start, #search {
+  margin-top: 12px;
+}
+
+
+/* Palette du thème sombre */
+:root {
+  color-scheme: dark;
+  --page: #182720;
+  --panel: #25362e;
+  --control: #30463b;
+  --field: #1d3027;
+  --border: #4a6658;
+  --text: #f0f6f1;
+  --secondary: #b8cec0;
+  --accent: #bce8cd;
+  --accent-text: #173326;
+  --correct: #234d37;
+  --incorrect: #553532;
+  --incorrect-text: #ffe1da;
+}
+
+body { background: var(--page); color: var(--text); }
+small, .muted, label, td:last-child { color: var(--secondary); }
+.panel {
+  background: var(--panel);
+  border-color: var(--border);
+  box-shadow: 0 4px 16px #0b191250;
+}
+button, .choices button {
+  background: var(--control);
+  border-color: var(--border);
+  color: var(--text);
+}
+button.primary, nav button.active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+select, input {
+  background: var(--field);
+  color: var(--text);
+  border-color: var(--border);
+}
+input::placeholder { color: var(--secondary); }
+.bar { background: var(--control); }
+.bar div { background: #8fd4aa; }
+.choices button:disabled {
+  opacity: 1;
+  color: var(--secondary);
+}
+.choices button.good, .feedback { background: var(--correct); color: #ddf7e7; }
+.choices button.good { border-color: #77b691; }
+.choices button.bad, .feedback.bad { background: var(--incorrect); color: var(--incorrect-text); }
+.choices button.bad { border-color: #c88479; }
+td { border-bottom-color: var(--border); }
+select:focus-visible, summary:focus-visible {
+  outline: 3px solid #e2ab54;
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <small>BAHASA MELAYU · MALAYSIA</small>
+        <h1>Jom belajar!</h1>
+      </div>
+      <button id="reset" class="tiny">Réinitialiser</button>
+    </header>
+    <nav id="nav">
+      <button data-cat="v" class="active">Verbes</button>
+      <button data-cat="p">Phrases</button>
+      <button data-cat="t">Temps</button>
+    </nav>
+    <div class="stats panel">
+      <div>
+        <strong id="total">100</strong>
+        <small>À réviser</small>
+      </div>
+      <div>
+        <strong id="mastered">0</strong>
+        <small>Maîtrisés</small>
+      </div>
+      <div>
+        <strong id="accuracy">–</strong>
+        <small>Réussite</small>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="settings">
+        <div>
+          <label for="mode">Exercice</label>
+          <select id="mode">
+            <option value="q">QCM</option>
+            <option value="write">Écrire</option>
+            <option value="card">Cartes mémoire</option>
+          </select>
+        </div>
+        <div>
+          <label for="direction">Direction</label>
+          <select id="direction">
+            <option value="fr">Français → Malais</option>
+            <option value="ms">Malais → Français</option>
+            <option value="mix">Mélangée</option>
+          </select>
+        </div>
+        <div>
+          <label for="scope">Sélection</label>
+          <select id="scope">
+            <option value="weak">Priorité aux lacunes</option>
+            <option value="all">Tout mélanger</option>
+            <option value="new">Non maîtrisés</option>
+          </select>
+        </div>
+        <div>
+          <label for="length">Session</label>
+          <select id="length">
+            <option>10</option>
+            <option>20</option>
+            <option>30</option>
+          </select>
+        </div>
+      </div>
+      <button class="primary" id="start">Nouvelle session</button>
+    </div>
+    <section class="panel" id="exercise">
+      <div class="muted tiny" id="counter"></div>
+      <div class="bar">
+        <div id="progress"></div>
+      </div>
+      <div class="question" id="question"></div>
+      <div class="choices" id="choices"></div>
+      <form id="writeform" class="hidden">
+        <input id="answer" aria-label="Ta réponse" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ta réponse…">
+        <div class="actions">
+          <button class="primary" type="submit">Vérifier</button>
+          <button type="button" id="skip">Je ne sais pas</button>
+        </div>
+      </form>
+      <div id="cardcontrols" class="hidden">
+        <button id="reveal">Afficher la réponse</button>
+        <div class="actions hidden" id="rating">
+          <button id="miss">À revoir</button>
+          <button class="primary" id="know">Je savais</button>
+        </div>
+      </div>
+      <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+      <button id="next" class="primary hidden">Suivant</button>
+    </section>
+    <details class="panel">
+      <summary>Liste de vocabulaire et progression</summary>
+      <input id="search" aria-label="Rechercher dans le vocabulaire" type="search" placeholder="Rechercher…">
+      <table>
+        <tbody id="list"></tbody>
+      </table>
+    </details>
+    <p class="footer muted tiny">Aperçu du thème sombre · Progression de démonstration</p>
+  </main>
+<script>
+const rawV=`Vouloir|nak/m mahu|Saya nak makan.
+Pouvoir|boleh|Boleh datang esok?
+Devoir|kena/mesti/perlu|Saya kena pergi.
+Savoir|tahu|Saya tak tahu.
+Comprendre|faham|Saya faham.
+Essayer|cuba|Nak cuba?
+Chercher|cari|Saya cari kunci.
+Trouver|jumpa/jumpai|Dah jumpa?
+Oublier|lupa|Saya lupa bawa kunci.
+Apporter|bawa|Bawa payung.
+Prendre|ambil|Ambil yang ini.
+Donner|bagi/beri|Bagi saya satu.
+Utiliser|guna/pakai|Boleh guna ini?
+Changer (remplacer)|tukar|Nak tukar duit.
+Demander (une information)|tanya|Nak tanya sikit.
+Attendre|tunggu|Tunggu sekejap.
+Arriver|sampai|Dah sampai?
+Partir / aller|pergi|Saya kena pergi.
+Acheter|beli|Nak beli air.
+Aider|tolong/bantu|Boleh tolong saya?
+Rentrer|balik/pulang|Saya nak balik.
+Demander (une chose)|minta|Minta air kosong.
+Manger|makan|Dah makan?
+Boire|minum|Nak minum apa?
+Dormir|tidur|Saya nak tidur.
+Se réveiller / se lever|bangun|Bangun awal.
+Venir|datang|Datang esok.
+Entrer|masuk|Boleh masuk?
+Sortir|keluar|Saya nak keluar.
+Marcher|jalan/berjalan|Kita jalan kaki.
+Courir|lari/berlari|Dia tengah lari.
+S'asseoir / habiter|duduk|Duduk sini.
+Se tenir debout|berdiri|Berdiri di sini.
+Voir / regarder|tengok/lihat|Tengok ni.
+Entendre / écouter|dengar|Dengar dulu.
+Parler|cakap/bercakap|Cakap perlahan sikit.
+Dire|kata/cakap|Dia kata boleh.
+Répondre|jawab|Tolong jawab.
+Lire|baca|Saya tengah baca.
+Écrire|tulis|Tulis nama awak.
+Apprendre|belajar|Saya belajar bahasa Melayu.
+Enseigner|ajar/mengajar|Boleh ajar saya?
+Travailler|kerja/bekerja|Saya kerja esok.
+Faire|buat|Awak buat apa?
+Jouer|main/bermain|Jom main bola.
+Aimer (apprécier)|suka|Saya suka kopi.
+Aimer (affection)|sayang|Saya sayang awak.
+Détester|benci|Saya benci menunggu.
+Penser|fikir|Saya kena fikir dulu.
+Se souvenir|ingat|Awak ingat tak?
+Croire / faire confiance|percaya|Saya percaya awak.
+Connaître (une personne)|kenal|Awak kenal dia?
+Rencontrer|jumpa/berjumpa|Kita jumpa esok.
+Choisir|pilih|Pilih satu.
+Décider|buat keputusan|Belum buat keputusan.
+Commencer|mula/bermula|Kita mula sekarang.
+Terminer (une tâche)|siapkan/habiskan/selesaikan|Siapkan kerja ni.
+Finir (être terminé)|habis/selesai|Kerja dah habis.
+Continuer|sambung/teruskan|Kita sambung esok.
+Arrêter|berhenti|Berhenti sini.
+Ouvrir|buka|Buka pintu.
+Fermer|tutup|Tutup tingkap.
+Allumer|hidupkan/pasang|Hidupkan lampu.
+Éteindre|matikan/padamkan|Matikan lampu.
+Mettre / poser|letak|Letak sini.
+Garder / ranger|simpan|Simpan duit.
+Jeter|buang|Buang sampah.
+Envoyer|hantar|Hantar mesej.
+Recevoir|terima|Saya dah terima.
+Payer|bayar|Nak bayar.
+Vendre|jual|Dia jual ikan.
+Emprunter|pinjam|Boleh pinjam pen?
+Prêter|pinjamkan|Boleh pinjamkan saya pen?
+Rendre (restituer)|pulangkan|Pulangkan buku itu.
+Commander (au restaurant)|pesan/order|Nak pesan makanan.
+Cuisiner|masak|Saya tengah masak.
+Laver|basuh/cuci|Basuh tangan.
+Nettoyer|bersihkan/cuci|Bersihkan meja.
+Couper|potong|Potong bawang.
+Réparer|baiki/betulkan|Boleh baiki ni?
+Casser (un objet)|pecahkan|Jangan pecahkan gelas.
+Tomber|jatuh|Telefon saya jatuh.
+Monter|naik|Naik tangga.
+Descendre|turun|Turun sini.
+Conduire|pandu/memandu|Saya boleh pandu.
+Tourner (direction)|belok|Belok kiri.
+Traverser|lintas/melintas|Lintas jalan.
+Suivre|ikut|Ikut saya.
+Retourner (à un endroit)|kembali/balik|Kembali ke pejabat.
+Voyager|melancong|Nak melancong ke Sabah.
+Nager|berenang|Saya suka berenang.
+Rire|ketawa|Kenapa ketawa?
+Pleurer|menangis|Jangan menangis.
+Sourire|senyum/tersenyum|Senyum sikit.
+Appeler|telefon/panggil/call|Telefon saya nanti.
+Expliquer|jelaskan/terangkan|Boleh jelaskan?
+Montrer|tunjuk|Tunjuk saya jalan.
+Vérifier|periksa/semak/check|Tolong periksa dulu.
+Perdre (un objet)|hilang/kehilangan|Kunci saya hilang.
+Se reposer|rehat/berehat|Nak rehat sekejap.`.replace('nak/m mahu','nak/mahu');
+const rawP=`Bonjour (le matin)|selamat pagi
+Bonsoir / bonne nuit|selamat malam
+Merci|terima kasih
+De rien|sama-sama
+Excuse-moi / pardon|maaf
+Comment ça va ?|apa khabar
+Ça va bien|khabar baik
+Pas de problème|tak apa/tak ada masalah
+Combien ça coûte ?|berapa harga ni/berapa harganya
+Où sont les toilettes ?|tandas kat mana/di mana tandas
+Je ne comprends pas|saya tak faham
+Je ne sais pas|saya tak tahu
+Peux-tu répéter ?|boleh ulang
+Parle un peu plus lentement|cakap perlahan sikit
+Qu'est-ce que tu fais ?|awak buat apa
+Tu vas où ?|awak nak pergi mana/awak pergi mana
+Tu viens d'où ?|awak datang dari mana/awak dari mana
+As-tu déjà mangé ?|dah makan/awak dah makan
+Je n'ai pas encore mangé|saya belum makan
+J'ai faim|saya lapar
+J'ai soif|saya dahaga/saya haus
+Je suis fatigué|saya penat
+Je suis occupé|saya sibuk
+Attends un instant|tunggu sekejap
+Allons-y|jom pergi/jom
+À demain|jumpa esok
+À plus tard|jumpa nanti
+Je veux rentrer|saya nak balik
+Je dois partir|saya kena pergi
+Je veux essayer|saya nak cuba
+Peux-tu m'aider ?|boleh tolong saya
+Je veux poser une question|saya nak tanya sesuatu/saya nak tanya
+Je veux demander de l'aide|saya nak minta tolong
+Je ne trouve pas mon téléphone|saya tak jumpa telefon saya
+J'ai oublié d'apporter mes clés|saya lupa bawa kunci saya
+Je veux changer ça|saya nak tukar ni/saya nak tukar ini
+Tu es déjà arrivé ?|awak dah sampai/dah sampai
+Il n'est pas encore arrivé|dia belum sampai/dia belum sampai lagi
+Je n'en ai pas besoin|saya tak perlu/saya tak perlukan itu
+Il n'y a pas d'eau|tak ada air/tiada air
+Je n'ai pas le temps aujourd'hui|saya tak ada masa hari ini/saya tak ada masa hari ni
+Tu peux venir demain ?|awak boleh datang esok/esok awak boleh datang
+Je voudrais de l'eau sans glace|saya nak air kosong tanpa ais
+L'addition, s'il vous plaît|minta bil/bil ya
+C'est trop cher|mahal sangat/terlalu mahal
+Je suis d'accord|saya setuju
+Qu'est-ce que ça veut dire ?|apa maksud ni/apa maksudnya
+Comment on fait ?|macam mana nak buat
+Pourquoi ?|kenapa/mengapa
+Ce n'est pas grave|tak apa/tak kisah`;
+const rawT=`J'ai déjà mangé|saya dah makan/saya sudah makan|dah/sudah : action accomplie
+Je mange en ce moment|saya tengah makan/saya sedang makan|tengah/sedang : action en cours
+Je n'ai pas encore mangé|saya belum makan/saya belum makan lagi|belum : pas encore
+Je mangerai plus tard|saya akan makan nanti/saya makan nanti|akan/nanti : futur
+Je veux manger|saya nak makan/saya mahu makan|nak : intention ou volonté
+Je dois manger|saya kena makan/saya mesti makan|kena : obligation
+Je viens de manger|saya baru makan/saya baru lepas makan|baru : action récente
+Je ne veux plus manger|saya tak nak makan lagi|tak … lagi : ne plus
+Je travaille en ce moment|saya tengah kerja/saya sedang bekerja|tengah : en cours
+J'ai travaillé hier|saya kerja semalam/saya bekerja semalam|semalam : hier
+Je travaillerai demain|saya akan kerja esok/saya kerja esok|esok : demain
+Je travaille tous les jours|saya kerja setiap hari/saya bekerja setiap hari|setiap hari : habitude
+Il vient d'arriver|dia baru sampai|baru : vient de
+Il est déjà arrivé|dia dah sampai/dia sudah sampai|dah : déjà
+Il n'est pas encore arrivé|dia belum sampai/dia belum sampai lagi|belum : pas encore
+Il va arriver bientôt|dia akan sampai tak lama lagi/dia nak sampai tak lama lagi|tak lama lagi : bientôt
+Je n'ai jamais essayé|saya tak pernah cuba/saya belum pernah cuba|pernah : expérience passée
+J'ai déjà essayé (au moins une fois)|saya pernah cuba/saya dah pernah cuba|pernah : déjà fait une fois
+J'essaie encore|saya masih cuba/saya masih mencuba|masih : toujours, encore
+Je cherche toujours mes clés|saya masih cari kunci saya/saya masih mencari kunci saya|masih : action qui continue
+Je viens de rentrer|saya baru balik|baru : action récente
+Je vais partir maintenant|saya nak pergi sekarang/saya akan pergi sekarang|sekarang : maintenant
+Je ne travaille pas demain|saya tak kerja esok/saya tak bekerja esok|tak : négation
+Je n'ai pas besoin de venir|saya tak perlu datang|tak perlu : absence d'obligation
+J'ai oublié d'apporter mon téléphone|saya lupa bawa telefon saya|Le passé se comprend aussi par le contexte.
+Je suis en train d'attendre|saya tengah tunggu/saya sedang menunggu|tengah : en cours
+Je vais acheter ça demain|saya nak beli ni esok/saya akan beli ini esok|esok : demain
+Je n'ai pas encore trouvé|saya belum jumpa/saya belum jumpa lagi|belum : pas encore
+J'ai déjà changé ça|saya dah tukar ni/saya sudah tukar ini|dah : déjà
+Je mange souvent ici|saya selalu makan sini/saya selalu makan di sini|selalu : souvent`;
+
+const data = { v: rawV, p: rawP, t: rawT };
+for (const category of Object.keys(data)) {
+  data[category] = data[category].trim().split("\n").map((line, index) => {
+    const [fr, translations, note = ""] = line.split("|");
+    return { id: category + index, fr, ms: translations.split("/"), note };
+  });
+}
+
+const $ = id => document.getElementById(id);
+const storageKey = "jom-balik-apercu-sombre-v1";
+const initialWeak = [13, 14, 16, 17, 20, 21];
+
+let store = {};
+try {
+  store = JSON.parse(localStorage.getItem(storageKey)) || {};
+} catch {
+  // Exercises remain available if browser storage is blocked.
+}
+
+let cat = "v";
+let queue = [];
+let pos = 0;
+let correct = 0;
+let current = null;
+let dir = "fr";
+let locked = false;
+let sessionMode = "q";
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(store));
+  } catch {
+    // Keep progress in memory for the current visit.
+  }
+}
+
+function shuffle(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function norm(text) {
+  return text.toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const stat = entry => store[entry.id] || { right: 0, wrong: 0, streak: 0 };
+const mastered = entry => stat(entry).streak >= 3;
+const prompt = entry => dir === "fr" ? entry.fr : entry.ms[0];
+const solutions = entry => dir === "fr" ? entry.ms : [entry.fr];
+
+function stats() {
+  const entries = data[cat];
+  let right = 0;
+  let wrong = 0;
+  for (const entry of entries) {
+    right += stat(entry).right;
+    wrong += stat(entry).wrong;
+  }
+  $("total").textContent = entries.length;
+  $("mastered").textContent = entries.filter(mastered).length;
+  $("accuracy").textContent = right + wrong ? Math.round(100 * right / (right + wrong)) + "%" : "–";
+  list();
+}
+
+function list() {
+  const query = norm($("search").value);
+  const entries = data[cat].filter(entry => norm(entry.fr + " " + entry.ms.join(" ")).includes(query));
+  const listBody = $("list");
+  listBody.replaceChildren();
+  for (const entry of entries) {
+    const row = document.createElement("tr");
+    let status = "·";
+    if (stat(entry).right + stat(entry).wrong) status = "↻";
+    if (mastered(entry)) status = "✓";
+    for (const value of [entry.fr, entry.ms.join(" / "), status]) {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.append(cell);
+    }
+    listBody.append(row);
+  }
+}
+
+function priority(entry) {
+  const progress = stat(entry);
+  let score = -progress.streak;
+  if (mastered(entry)) score -= 10;
+  if (progress.wrong) score += 3;
+  if (cat === "v" && initialWeak.includes(Number(entry.id.slice(1))) && progress.streak < 2) {
+    score += 5;
+  }
+  return score;
+}
+
+function start() {
+  let entries = shuffle(data[cat]);
+  const scope = $("scope").value;
+  if (scope === "new") entries = entries.filter(entry => !mastered(entry));
+  if (scope === "weak") entries.sort((a, b) => priority(b) - priority(a));
+  queue = entries.slice(0, Number($("length").value));
+  pos = 0;
+  correct = 0;
+  sessionMode = $("mode").value;
+  show();
+}
+
+function hide(id, hidden = true) {
+  $(id).classList.toggle("hidden", hidden);
+}
+
+function showChoices() {
+  const expected = solutions(current).map(norm);
+  const questionText = norm(prompt(current));
+  const other = shuffle(data[cat].filter(entry =>
+    norm(prompt(entry)) !== questionText &&
+    !solutions(entry).some(answer => expected.includes(norm(answer)))
+  ));
+  const options = [solutions(current)[0]];
+  for (const entry of other) {
+    const answer = solutions(entry)[0];
+    if (!options.some(option => norm(option) === norm(answer))) options.push(answer);
+    if (options.length === 4) break;
+  }
+  for (const option of shuffle(options)) {
+    const button = document.createElement("button");
+    button.textContent = option;
+    button.onclick = () => grade(norm(option) === expected[0], button);
+    $("choices").append(button);
+  }
+}
+
+function show() {
+  locked = false;
+  for (const id of ["feedback", "next", "writeform", "cardcontrols", "rating"]) hide(id);
+  $("choices").replaceChildren();
+  $("answer").value = "";
+  $("answer").disabled = false;
+  hide("reveal", false);
+  $("progress").style.width = (queue.length ? 100 * pos / queue.length : 100) + "%";
+
+  if (pos >= queue.length) {
+    current = null;
+    $("counter").textContent = "Session terminée";
+    $("question").textContent = queue.length ? `${correct} / ${queue.length} bonnes réponses` : "Tout est maîtrisé !";
+    $("feedback").textContent = "Lance une nouvelle session pour continuer.";
+    hide("feedback", false);
+    stats();
+    return;
+  }
+
+  current = queue[pos];
+  dir = $("direction").value;
+  if (dir === "mix") dir = Math.random() < 0.5 ? "fr" : "ms";
+  $("counter").textContent = `Question ${pos + 1} / ${queue.length} · ${dir === "fr" ? "FR → MS" : "MS → FR"}`;
+  $("question").textContent = prompt(current);
+  $("question").lang = dir;
+  if (sessionMode === "q") showChoices();
+  else if (sessionMode === "write") hide("writeform", false);
+  else hide("cardcontrols", false);
+}
+
+function feedback(message, missed = false) {
+  const element = $("feedback");
+  element.classList.toggle("bad", missed);
+  element.textContent = message + solutions(current).join(" / ") + (current.note ? "\n" + current.note : "");
+  hide("feedback", false);
+}
+
+function grade(ok, selectedButton) {
+  if (locked || !current) return;
+  locked = true;
+  const progress = stat(current);
+  if (ok) {
+    progress.right++;
+    progress.streak++;
+    correct++;
+  } else {
+    progress.wrong++;
+    progress.streak = 0;
+  }
+  store[current.id] = progress;
+  save();
+
+  const expected = norm(solutions(current)[0]);
+  for (const button of $("choices").children) {
+    button.disabled = true;
+    if (norm(button.textContent) === expected) button.classList.add("good");
+    else if (button === selectedButton) button.classList.add("bad");
+  }
+  $("answer").disabled = true;
+  hide("rating");
+  feedback(ok ? "Correct ! " : "À retenir : ", !ok);
+  hide("next", false);
+  stats();
+}
+
+function advance() {
+  if (!locked) return;
+  pos++;
+  show();
+}
+
+$("writeform").onsubmit = event => {
+  event.preventDefault();
+  if (locked) {
+    advance();
+    return;
+  }
+  const answer = norm($("answer").value);
+  if (answer) grade(solutions(current).some(solution => norm(solution) === answer));
+};
+
+$("skip").onclick = () => grade(false);
+$("reveal").onclick = () => {
+  if (locked) return;
+  feedback("Réponse : ");
+  hide("reveal");
+  hide("rating", false);
+};
+$("miss").onclick = () => grade(false);
+$("know").onclick = () => grade(true);
+$("next").onclick = advance;
+$("start").onclick = start;
+$("search").oninput = list;
+$("mode").onchange = start;
+$("direction").onchange = start;
+
+for (const button of $("nav").children) {
+  button.onclick = () => {
+    cat = button.dataset.cat;
+    for (const tab of $("nav").children) tab.classList.toggle("active", tab === button);
+    stats();
+    start();
+  };
+}
+
+$("reset").onclick = () => {
+  if (confirm("Effacer toute ta progression ?")) {
+    store = {};
+    save();
+    stats();
+    start();
+  }
+};
+
+stats();
+start();
+
+</script>
+</body>
+</html>

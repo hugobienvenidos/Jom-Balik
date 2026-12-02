@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const cachePrefix = `jom-balik:${scope}:`;
-const cacheName = `${cachePrefix}v1`;
+const cacheName = `${cachePrefix}v3`;
 const home = new URL("./", scope).href;
 const index = new URL("./index.html", scope).href;
 const files = [
