@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Jom Balik — Révision du malais",
+  "short_name": "Jom Balik",
+  "description": "Révise le malais de Malaisie avec des QCM, des exercices écrits et des cartes mémoire.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f2",
+  "theme_color": "#103d36",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

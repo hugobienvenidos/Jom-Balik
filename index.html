@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#103d36">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Jom Balik">
+  <meta name="description" content="Révise le malais de Malaisie avec des QCM, des exercices écrits et des cartes mémoire.">
+  <title>Jom Balik — Révision du malais</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script defer src="./assets/vocabulary.js"></script>
+  <script defer src="./assets/app.js"></script>
+  <script defer src="./assets/register-sw.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <small>BAHASA MELAYU · MALAYSIA</small>
+        <h1>Jom belajar!</h1>
+      </div>
+      <button id="reset" class="tiny">Réinitialiser</button>
+    </header>
+    <nav id="nav">
+      <button data-cat="v" class="active">Verbes</button>
+      <button data-cat="p">Phrases</button>
+      <button data-cat="t">Temps</button>
+    </nav>
+    <div class="stats panel">
+      <div>
+        <strong id="total">100</strong>
+        <small>À réviser</small>
+      </div>
+      <div>
+        <strong id="mastered">0</strong>
+        <small>Maîtrisés</small>
+      </div>
+      <div>
+        <strong id="accuracy">–</strong>
+        <small>Réussite</small>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="settings">
+        <div>
+          <label for="mode">Exercice</label>
+          <select id="mode">
+            <option value="q">QCM</option>
+            <option value="write">Écrire</option>
+            <option value="card">Cartes mémoire</option>
+          </select>
+        </div>
+        <div>
+          <label for="direction">Direction</label>
+          <select id="direction">
+            <option value="fr">Français → Malais</option>
+            <option value="ms">Malais → Français</option>
+            <option value="mix">Mélangée</option>
+          </select>
+        </div>
+        <div>
+          <label for="scope">Sélection</label>
+          <select id="scope">
+            <option value="weak">Priorité aux lacunes</option>
+            <option value="all">Tout mélanger</option>
+            <option value="new">Non maîtrisés</option>
+          </select>
+        </div>
+        <div>
+          <label for="length">Session</label>
+          <select id="length">
+            <option>10</option>
+            <option>20</option>
+            <option>30</option>
+          </select>
+        </div>
+      </div>
+      <button class="primary" id="start">Nouvelle session</button>
+    </div>
+    <section class="panel" id="exercise">
+      <div class="muted tiny" id="counter"></div>
+      <div class="bar">
+        <div id="progress"></div>
+      </div>
+      <div class="question" id="question"></div>
+      <div class="choices" id="choices"></div>
+      <form id="writeform" class="hidden">
+        <input id="answer" aria-label="Ta réponse" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ta réponse…">
+        <div class="actions">
+          <button class="primary" type="submit">Vérifier</button>
+          <button type="button" id="skip">Je ne sais pas</button>
+        </div>
+      </form>
+      <div id="cardcontrols" class="hidden">
+        <button id="reveal">Afficher la réponse</button>
+        <div class="actions hidden" id="rating">
+          <button id="miss">À revoir</button>
+          <button class="primary" id="know">Je savais</button>
+        </div>
+      </div>
+      <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+      <button id="next" class="primary hidden">Suivant</button>
+    </section>
+    <details class="panel">
+      <summary>Liste de vocabulaire et progression</summary>
+      <input id="search" aria-label="Rechercher dans le vocabulaire" type="search" placeholder="Rechercher…">
+      <table>
+        <tbody id="list"></tbody>
+      </table>
+    </details>
+    <p class="footer muted tiny">Malais courant de Malaisie · Hors ligne après une première ouverture avec connexion<br>Progression conservée dans ce navigateur si le stockage local est autorisé.</p>
+  </main>
+</body>
+</html>
